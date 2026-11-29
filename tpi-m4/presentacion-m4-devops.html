@@ -886,13 +886,13 @@ requestAnimationFrame(f);
 </div>
 <div class="latido" style="left:1086px;top:567px"></div><div class="latido late" style="left:1086px;top:567px"></div>
 <p class="nota" style="position:absolute;left:128px;top:530px;width:600px">Dashboards públicos y de solo lectura hasta el martes 1/12. Keycloak no se expone: se entra por túnel SSH.</p>
-<div style="position:absolute;left:128px;top:712px;width:820px;height:240px;box-sizing:border-box;background:#132331;border:2px solid #27404F;border-radius:16px;padding:26px 30px;display:flex;flex-direction:column;gap:8px">
-<p style="font-size:30px;font-weight:600">Integración con M3 (Conductores)</p>
-<p style="font-size:23px;line-height:1.38;color:#A3B5C1">«Cercanos» corre con el simulador desde su OpenAPI. Al evaluar M3 real (<span class="mono">conductores-grupo02</span> / <span class="mono">grupo15</span>) se detectaron 3 bloqueos: IDs incompatibles (M4 usa UUID y M3 exige <span class="mono">int64</span>), realms distintos y límite de 2 GB de RAM en AWS. G14 es otra implementación de M4, no un segundo módulo.</p>
+<div style="position:absolute;left:128px;top:712px;width:820px;height:210px;box-sizing:border-box;background:#132331;border:2px solid #27404F;border-radius:16px;padding:28px 32px;display:flex;flex-direction:column;gap:12px">
+<p style="font-size:32px;font-weight:600">Integración con M3</p>
+<p style="font-size:26px;line-height:1.4;color:#A3B5C1"><b style="color:#3CC7A4">Simulador:</b> activo desde su OpenAPI.<br><b style="color:#F28C38">M3 real:</b> bloqueado por IDs (UUID vs <span class="mono">int64</span>), realms y 2 GB de RAM.</p>
 </div>
-<div style="position:absolute;left:976px;top:712px;width:816px;height:240px;box-sizing:border-box;background:#132331;border:2px solid #27404F;border-radius:16px;padding:26px 30px;display:flex;flex-direction:column;gap:8px">
-<p style="font-size:30px;font-weight:600">Estado del frontend</p>
-<p style="font-size:23px;line-height:1.38;color:#A3B5C1"><b style="color:#C59AF5">G14:</b> mapa publicado en vivo en <span class="mono">/mapa.html</span>.<br><b style="color:#6DB3F2">G03:</b> rama <span class="mono">devops/frontend-docker</span> con PR abierto (Dockerfile nginx no-root, proxy <span class="mono">/api</span> y <span class="mono">/health</span>, puerto 3000 y CI/CD), esperando aprobación de Desarrollo para desplegar.</p>
+<div style="position:absolute;left:976px;top:712px;width:816px;height:210px;box-sizing:border-box;background:#132331;border:2px solid #27404F;border-radius:16px;padding:28px 32px;display:flex;flex-direction:column;gap:12px">
+<p style="font-size:32px;font-weight:600">Frontend</p>
+<p style="font-size:26px;line-height:1.4;color:#A3B5C1"><b style="color:#C59AF5">G14:</b> publicado en <span class="mono">/mapa.html</span>.<br><b style="color:#6DB3F2">G03:</b> PR abierto (puerto 3000, nginx + CI/CD), esperando aprobación.</p>
 </div>
 <aside>Int. 3 y 5. Ambas implementaciones de M4 corren en AWS (us-east-2). M3 sigue con simulador (UUID vs int64, realms distintos y 2 GB RAM). Frontend: /mapa.html en G14 y PR abierto en G03 (puerto 3000).</aside>
 </section>
