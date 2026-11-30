@@ -24,7 +24,7 @@ Cada implementación corre en una instancia EC2 separada en AWS (`us-east-2`, 2 
 | **Base de datos y caché** | PostgreSQL 15 (`m4db`) + Redis 7 (`m4cache`) | PostgreSQL 17 (`db`) + Redis 7 |
 | **Autenticación** | Keycloak 23 (`ds-2026-realm`) | Sin tokens |
 | **Dependencia M3** | Simulador de M3 desde OpenAPI (`e2e/mock_m3.py`) | No consulta a M3 |
-| **Frontend** | PR abierto (`devops/frontend-docker`, nginx no-root, puerto `3000`) | Mapa publicado en `/mapa.html` |
+| **Frontend** | PR abierto (`devops/frontend-docker`, nginx no-root, puerto `3002`) | Mapa publicado en `/mapa.html` |
 | **Imagen publicada** | `ghcr.io/frre-ds/m4-g03:latest` | Imagen pública en GHCR |
 | **Grafana público** | 8 paneles (métricas, trazas y logs en AWS) | 4 paneles de salud (8 paneles en PR #15 borrador) |
 
@@ -87,7 +87,7 @@ Se ejecutaron cuatro escenarios de carga (**50, 100, 500 y 1000 VUs**; 30 s de s
   1. **Incompatibilidad de identificadores:** M4 (G03) usa `UUID` como `conductor_id`, mientras que el contrato oficial de M3 exige `int64` (enteros). Sin un acuerdo entre Desarrollo M3 y M4, M3 rechaza las consultas de M4.
   2. **Realms de Keycloak incompatibles:** G03 opera en `ds-2026-realm`, mientras que G02 configura `ds-2025-realm` y G15 utiliza su propio realm `m3`.
   3. **Capacidad de la instancia EC2:** la VM de 2 GB de G03 ya opera cerca de su límite con el stack actual.
-- **Frontend:** G14 ya cuenta con `/mapa.html` publicado. Para igualar a G03, se creó la rama `devops/frontend-docker` con el Pull Request abierto (integrando `feat/frontEnd-simulador` sin modificar el código de Desarrollo, con `Dockerfile` multi-stage `nginx-unprivileged`, proxy de `/api` y `/health`, puerto `3000` y pipeline de publicación de `ghcr.io/frre-ds/m4-g03-front`), a la espera de aprobación de Desarrollo.
+- **Frontend:** G14 ya cuenta con `/mapa.html` publicado. Para igualar a G03, se creó la rama `devops/frontend-docker` con el Pull Request abierto (integrando `feat/frontEnd-simulador` sin modificar el código de Desarrollo, con `Dockerfile` multi-stage `nginx-unprivileged`, proxy de `/api` y `/health`, puerto `3002` y pipeline de publicación de `ghcr.io/frre-ds/m4-g03-front`), a la espera de aprobación de Desarrollo.
 
 ---
 
@@ -109,6 +109,6 @@ Se ejecutaron cuatro escenarios de carga (**50, 100, 500 y 1000 VUs**; 30 s de s
 ## 8. Pendientes documentados al cierre del 29/11
 
 - Subir cobertura a ≥ 60 %, alinear Node 22, agregar swap en EC2 y unir **PR #15** de G14 para activar el dashboard de 8 paneles y repetir `k6` comparativo.
-- Aprobación y merge por parte de G03 del PR del frontend (`devops/frontend-docker`), publicación del paquete `ghcr.io/frre-ds/m4-g03-front` y habilitación del puerto `3000` en AWS.
+- Aprobación y merge por parte de G03 del PR del frontend (`devops/frontend-docker`), publicación del paquete `ghcr.io/frre-ds/m4-g03-front` y habilitación del puerto `3002` en AWS.
 - Integración con M3 real condicionada al acuerdo de contrato (`UUID` vs `int64`) y realm común entre Desarrollo M3 y M4.
 - Apagado de instancias EC2 posterior a la presentación del 30/11 (cierre automático de dashboards públicos el 1/12).
